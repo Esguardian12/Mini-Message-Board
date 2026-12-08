@@ -8,6 +8,15 @@
   </head>
   <body>
     <h1>Post a New Message</h1>
+
+    <% if (locals.errors) { %>
+      <ul>
+        <% errors.forEach((error) => { %>
+          <li><%= error.msg %></li>
+        <% }) %>
+      </ul>
+    <% } %>
+    
     <form method="POST" action="/new">
       <div>
         <label for="messageUser">Author Name:</label>
